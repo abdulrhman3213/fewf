@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UW Step 1 ↔ First Aid 2023 – Full Mapping with Progress</title>
+    <style>
+        :root {
+            --bg: #f5f7fa;
+            --card-bg: #ffffff;
+            --text: #1a1a2e;
+            --accent: #2563eb;
+            --border: #e2e8f0;
+            --system-bg: #eef2ff;
+            --completed-bg: #f0fdf4;
+            --shadow: 0 1px 3px rgba(0,0,0,.06);
+            --radius: 10px;
+        }
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding:20px}
+        .container{max-width:1200px;margin:0 auto}
+        header{text-align:center;padding:24px 20px 16px}
+        header h1{font-size:1.9rem;font-weight:700;color:#0f172a}
+        header p{color:#64748b;font-size:.95rem}
+        .search-wrap{position:sticky;top:16px;z-index:10;margin-bottom:16px}
+        .search-input{width:100%;padding:14px 18px;font-size:1rem;border:2px solid var(--border);border-radius:12px;background:#fff;box-shadow:var(--shadow);outline:none}
+        .search-input:focus{border-color:var(--accent)}
+        .progress-container{background:#fff;border-radius:12px;padding:16px 20px;margin-bottom:20px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+        .progress-label{font-weight:600;font-size:.95rem}
+        .progress-bar{flex:1;height:10px;background:#e2e8f0;border-radius:10px;overflow:hidden;min-width:150px}
+        .progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:10px;transition:width .3s}
+        .progress-stats{font-size:.85rem;color:#475569}
+        .btn{padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:.85rem;font-weight:500}
+        .btn-reset{color:#dc2626;border-color:#fecaca}
+        .stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;font-size:.85rem;color:#64748b}
+        .stats span{background:#fff;padding:6px 14px;border-radius:20px;border:1px solid var(--border);font-weight:500}
+        .section-title{font-size:1.15rem;font-weight:700;margin:28px 0 12px;color:#334155;text-transform:uppercase;border-bottom:2px solid #e2e8f0;padding-bottom:6px}
+        .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:14px;box-shadow:var(--shadow);overflow:hidden}
+        .card-header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;cursor:pointer;background:var(--system-bg);user-select:none;gap:12px}
+        .card-header:hover{background:#e8edff}
+        .card-header .name{font-weight:600;font-size:1.05rem;color:#1e293b;flex:1}
+        .card-header .q-count{background:var(--accent);color:#fff;font-size:.8rem;font-weight:600;padding:4px 12px;border-radius:20px}
+        .card-header .arrow{font-size:1.2rem;color:#64748b;transition:transform .2s}
+        .card.open .card-header .arrow{transform:rotate(180deg)}
+        .card-body{display:none;padding:8px 0}
+        .card.open .card-body{display:block}
+        .subtopic-group{border-bottom:1px solid #f1f5f9;padding:10px 20px;display:flex;align-items:flex-start;gap:10px;transition:background .2s}
+        .subtopic-group.completed{background:var(--completed-bg)}
+        .subtopic-checkbox{margin-top:3px;width:18px;height:18px;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
+        .subtopic-content{flex:1}
+        .subtopic-title{font-weight:600;font-size:.9rem;color:#475569;margin-bottom:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+        .subtopic-title .sub-q{font-size:.75rem;color:#94a3b8;font-weight:400}
+        .subtopic-title .timeframe{font-size:.75rem;background:#f0f9ff;color:#0369a1;padding:2px 8px;border-radius:12px;font-weight:500}
+        .completed .subtopic-title .timeframe{background:#dcfce7;color:#16a34a}
+        .fa-list{list-style:none;padding-left:6px;font-size:.85rem;color:#334155}
+        .fa-list li{padding:3px 0;display:flex;align-items:baseline;gap:6px}
+        .fa-list li::before{content:'•';color:#94a3b8;font-weight:bold}
+        .fa-page{color:#6366f1;font-weight:600;font-size:.8rem}
+        .completed .subtopic-title{color:#16a34a;text-decoration:line-through}
+        .completed .fa-list{opacity:.7}
+        footer{text-align:center;padding:30px;color:#94a3b8;font-size:.8rem}
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>📚 UW Step 1 ↔ First Aid 2023 – Full Mapping</h1>
+        <p>All 13 subjects + 27 systems · 8‑Month Timeline · Track progress with checkboxes</p>
+    </header>
+    <div class="search-wrap">
+        <input type="text" class="search-input" id="searchInput" placeholder="🔍 Search topics, FA content, or page numbers...">
+    </div>
+    <div class="progress-container">
+        <span class="progress-label">📈 Overall Progress</span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="progress-stats" id="progressStats">0 / 0 subtopics</span>
+        <button class="btn btn-reset" id="resetBtn">↺ Reset</button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div id="content"></div>
+    <footer>Complete mapping of all UW topics/subtopics to First Aid 2023 · Progress saved locally</footer>
+</div>
+<script>
+(function() {
+    // ==================== COMPLETE DATA ====================
+    const data = [
+        // ---- SUBJECTS (13) ----
+        {
+            type: "Subject", name: "Anatomy", q: 309,
+            subtopics: [{
+                name: "General Anatomy (all systems)", q: 309,
+                items: [
+                    {fa:"Heart chambers, pericardium, coronary supply",p:"288"},{fa:"Cardiac looping, septation, outflow tract",p:"284‑285"},
+                    {fa:"Aortic arch derivatives",p:"285"},{fa:"Fetal circulation & postnatal derivatives",p:"287"},
+                    {fa:"Pituitary, adrenal, pancreas anatomy",p:"331"},{fa:"Retroperitoneal structures",p:"367"},
+                    {fa:"GI ligaments",p:"368"},{fa:"Digestive tract layers & histology",p:"369"},
+                    {fa:"Abdominal aorta branches",p:"370"},{fa:"Blood supply & innervation",p:"371"},
+                    {fa:"Portosystemic anastomoses",p:"372"},{fa:"Pectinate line",p:"373"},
+                    {fa:"Liver architecture",p:"374"},{fa:"Biliary/inguinal",p:"375‑376"},
+                    {fa:"Hernias",p:"376‑377"},{fa:"Hematopoiesis",p:"412"},
+                    {fa:"Neutrophils, left shift",p:"412"},{fa:"Erythrocytes, inclusions",p:"413,422"},
+                    {fa:"Platelets",p:"413"},{fa:"Monocytes/macrophages",p:"413‑414"},
+                    {fa:"Eosinophils, basophils, mast cells",p:"414"},{fa:"Lymphocytes",p:"415"},
+                    {fa:"Upper extremity nerves",p:"450‑451"},{fa:"Rotator cuff",p:"451"},
+                    {fa:"Brachial plexus",p:"452"},{fa:"Wrist/hand",p:"453‑454"},
+                    {fa:"Hip, knee exam",p:"455"},{fa:"Lower extremity nerves",p:"456‑457"},
+                    {fa:"Ankle, radiculopathy",p:"458"},{fa:"Bone formation",p:"461"},
+                    {fa:"Osteoblasts, osteoclasts",p:"462"},{fa:"Muscle fiber types",p:"460"},
+                    {fa:"Proprioceptors",p:"461"},{fa:"Sarcomere",p:"459"},
+                    {fa:"Neurons, glia",p:"503"},{fa:"Myelin",p:"504"},
+                    {fa:"Peripheral nerve",p:"506"},{fa:"Meninges",p:"507"},
+                    {fa:"BBB",p:"507"},{fa:"Hypothalamus",p:"509"},
+                    {fa:"Thalamus",p:"509"},{fa:"Limbic system",p:"510"},
+                    {fa:"Cerebellum",p:"511"},{fa:"Basal ganglia",p:"512"},
+                    {fa:"Cerebral cortex",p:"513‑514"},{fa:"Cerebral arteries",p:"514"},
+                    {fa:"Circle of Willis",p:"515"},{fa:"Dural sinuses",p:"515"},
+                    {fa:"Ventricles",p:"516"},{fa:"Brainstem",p:"516‑519"},
+                    {fa:"Cranial nerves",p:"520‑521"},{fa:"Spinal cord",p:"522‑524"},
+                    {fa:"Reflexes, dermatomes",p:"525"},{fa:"Neural development",p:"500‑503"},
+                    {fa:"Tongue development",p:"503"},{fa:"Auditory anatomy",p:"549"},
+                    {fa:"Eye anatomy",p:"551"},{fa:"Renal blood flow, glomerulus",p:"600"},
+                    {fa:"Ureters",p:"601"},{fa:"Kidney development",p:"598‑599"},
+                    {fa:"Female reproductive anatomy",p:"645‑646"},{fa:"Male reproductive anatomy",p:"646‑648"},
+                    {fa:"GU trauma",p:"647"},{fa:"Seminiferous tubules",p:"648"},
+                    {fa:"Gonadal drainage",p:"644"},{fa:"Pharyngeal apparatus",p:"639‑640"},
+                    {fa:"Genital embryology",p:"641‑644"},{fa:"Respiratory tree",p:"682"},
+                    {fa:"Lung anatomy",p:"683"},{fa:"Lung development",p:"680‑681"}
+                ]
+            }]
+        },
+        {
+            type: "Subject", name: "Behavioral Science", q: 253,
+            subtopics: [{
+                name: "Psychology & Psychiatric Pathology", q: 253,
+                items: [
+                    {fa:"Classical & operant conditioning",p:"572"},{fa:"Transference, countertransference, ego defenses",p:"572‑573"},
+                    {fa:"Grief",p:"574"},{fa:"Infant & child development milestones",p:"574"},
+                    {fa:"Child abuse, vulnerable child syndrome",p:"575"},{fa:"ADHD, autism, conduct, Tourette, ODD",p:"576"},
+                    {fa:"Delirium, amnesias, dissociative disorders",p:"577"},{fa:"Psychosis",p:"578"},
+                    {fa:"Mood disorders",p:"578‑580"},{fa:"Peripartum mood, ECT",p:"581"},
+                    {fa:"Suicide risk",p:"581"},{fa:"Anxiety disorders",p:"581‑583"},
+                    {fa:"Personality disorders",p:"584"},{fa:"Factitious/somatic",p:"585"},
+                    {fa:"Eating disorders",p:"586"},{fa:"Substance use/gambling",p:"587"},
+                    {fa:"Transtheoretical model",p:"588"},{fa:"Psychiatric emergencies",p:"589"},
+                    {fa:"Intoxication/withdrawal",p:"590‑591"},{fa:"Alcohol use disorder",p:"592"},
+                    {fa:"CBT, DBT, MI",p:"592"},{fa:"Preferred medications",p:"592"},
+                    {fa:"CNS stimulants",p:"593"},{fa:"Antipsychotics",p:"593"},
+                    {fa:"Lithium",p:"594"},{fa:"Antidepressants",p:"595‑596"},
+                    {fa:"Smoking cessation, opioid meds",p:"596"}
+                ]
+            }]
+        },
+        {
+            type: "Subject", name: "Histology", q: 29,
+            subtopics: [{
+                name: "General & Organ Histology", q: 29,
+                items: [
+                    {fa:"Skin layers, glands",p:"481‑482"},{fa:"Dermatologic terms",p:"483"},
+                    {fa:"GI tract layers",p:"369"},{fa:"Liver architecture",p:"374"},
+                    {fa:"Female repro histology",p:"646"},{fa:"Seminiferous tubules",p:"648"},
+                    {fa:"Respiratory epithelium",p:"681‑682"},{fa:"Renal glomerulus",p:"600"}
+                ]
+            }]
+        },
+        {
+            type: "Subject", name: "Physiology", q: 269,
+            subtopics: [
+                { name: "Cardiovascular", q: 56, items: [
+                    {fa:"Cardiac output, Starling",p:"289‑290"},{fa:"Pressure/flow/resistance",p:"291"},
+                    {fa:"Vascular function curves",p:"291"},{fa:"Pressure‑volume loops",p:"292‑293"},
+                    {fa:"Heart sounds",p:"292‑295"},{fa:"Myocardial action potential",p:"297"},
+                    {fa:"ECG",p:"298"},{fa:"ANP/BNP",p:"299"},
+                    {fa:"Baroreceptors",p:"299"},{fa:"Normal pressures, autoregulation",p:"300"},
+                    {fa:"Capillary exchange",p:"301"}
+                ]},
+                { name: "Endocrine", q: 35, items: [
+                    {fa:"Hypothalamic‑pituitary hormones",p:"332"},{fa:"GH, ADH, prolactin",p:"333‑334"},
+                    {fa:"Thyroid hormones",p:"335"},{fa:"PTH, calcium",p:"336‑337"},
+                    {fa:"Insulin/glucagon",p:"337‑338"},{fa:"Adrenal steroids & CAH",p:"339"},
+                    {fa:"Cortisol",p:"340"},{fa:"Appetite (leptin, ghrelin)",p:"340"},
+                    {fa:"Hormone signaling",p:"341"}
+                ]},
+                { name: "Gastrointestinal", q: 21, items: [
+                    {fa:"GI hormones",p:"378"},{fa:"Gastric acid, intrinsic factor",p:"379"},
+                    {fa:"Pancreatic secretions",p:"380"},{fa:"Carbohydrate absorption",p:"380"},
+                    {fa:"Vitamin/mineral absorption",p:"381"},{fa:"Peyer patches",p:"381"},
+                    {fa:"Bile/bilirubin",p:"382"}
+                ]},
+                { name: "Hematology", q: 15, items: [
+                    {fa:"Hemoglobin electrophoresis",p:"416"},{fa:"Coombs tests",p:"416"},
+                    {fa:"Hemostasis",p:"417‑418"},{fa:"Vitamin K factors",p:"419"},
+                    {fa:"Fetal erythropoiesis",p:"410"}
+                ]},
+                { name: "Renal", q: 35, items: [
+                    {fa:"Fluid compartments",p:"601"},{fa:"GFR, clearance",p:"602‑603"},
+                    {fa:"Autoregulation",p:"602"},{fa:"Nephron transport",p:"605"},
+                    {fa:"Tubular defects",p:"606"},{fa:"RAAS",p:"608"},
+                    {fa:"Kidney hormones",p:"609"},{fa:"Electrolytes",p:"610‑611"},
+                    {fa:"Acid‑base",p:"612‑613"}
+                ]},
+                { name: "Respiratory", q: 25, items: [
+                    {fa:"Lung volumes",p:"684"},{fa:"Ventilation, compliance",p:"684‑685"},
+                    {fa:"V/Q mismatch",p:"686‑687"},{fa:"A‑a gradient",p:"687‑688"},
+                    {fa:"Hemoglobin curve",p:"689"},{fa:"Altitude/exercise",p:"690"},
+                    {fa:"Methemoglobinemia, CO",p:"690‑691"}
+                ]},
+                { name: "Reproductive", q: 20, items: [
+                    {fa:"Spermatogenesis & oogenesis",p:"649,651"},{fa:"Estrogen, progesterone, androgens",p:"650,655"},
+                    {fa:"Menstrual cycle",p:"652"},{fa:"Pregnancy physiology",p:"653‑655"},
+                    {fa:"Tanner stages",p:"656"}
+                ]},
+                { name: "Neurology", q: 30, items: [
+                    {fa:"Action potential",p:"505"},{fa:"Sensory receptors",p:"505"},
+                    {fa:"Sleep physiology",p:"508"},{fa:"Dopaminergic pathways",p:"510"},
+                    {fa:"Cerebral perfusion",p:"513"},{fa:"Vomiting center",p:"507"},
+                    {fa:"Auditory physiology",p:"549"},{fa:"Pupillary control",p:"552,556"}
+                ]}
+            ]
+        },
+        {
+            type: "Subject", name: "Pharmacology", q: 547,
+            subtopics: [
+                { name: "General Principles & Autonomic", q: 45, items: [
+                    {fa:"Pharmacokinetics – bioavailability, Vd, CL, t½",p:"229"},{fa:"Drug metabolism (CYP450)",p:"230"},
+                    {fa:"Zero/first‑order elimination",p:"230"},{fa:"Urine pH & ion trapping",p:"231"},
+                    {fa:"Enzyme kinetics",p:"228"},{fa:"Efficacy vs potency, therapeutic index",p:"232‑233"},
+                    {fa:"Receptor binding",p:"233"},{fa:"Drug effect modifications",p:"234"},
+                    {fa:"Autonomic receptors",p:"235,237"},{fa:"Cholinomimetics/muscarinic antagonists",p:"239‑240"},
+                    {fa:"Sympathomimetics/sympatholytics",p:"241‑244"},{fa:"PDE inhibitors",p:"245"},
+                    {fa:"Seafood toxins, CYP inducers/inhibitors",p:"246,251"},{fa:"Toxicity treatments",p:"247"},
+                    {fa:"Drug reactions by system",p:"247‑250"},{fa:"Drug name suffixes, biologics",p:"252‑254"}
+                ]},
+                { name: "System‑Specific Pharmacology", q: 400, items: [
+                    {fa:"CV – antihypertensives, antiarrhythmics, lipid‑lowering, digoxin",p:"321‑328"},
+                    {fa:"Endocrine – insulin, metformin, sulfonylureas, GLP‑1, SGLT2, thionamides",p:"358‑360"},
+                    {fa:"GI – PPIs, H2 blockers, antiemetics, laxatives",p:"405‑408"},
+                    {fa:"Heme/Onc – anticoagulants, antiplatelets, chemo, targeted tx",p:"440‑448"},
+                    {fa:"MSK – NSAIDs, gout drugs, bisphosphonates, TNF‑α inhibitors",p:"494‑497"},
+                    {fa:"Neuro – anticonvulsants, Parkinson, Alzheimer, opioids, anesthetics",p:"561‑570"},
+                    {fa:"Psych – antidepressants, antipsychotics, lithium",p:"592‑596"},
+                    {fa:"Renal – diuretics, ACEi, ARBs",p:"627‑630"},
+                    {fa:"Repro – GnRH analogs, SERMs, contraception, tocolytics",p:"675‑678"},
+                    {fa:"Pulmonary – asthma drugs, pulmonary HTN, antihistamines",p:"706‑708"},
+                    {fa:"Antimicrobials – penicillins, cephalosporins, antivirals, antifungals",p:"184‑200"}
+                ]}
+            ]
+        },
+        {
+            type: "Subject", name: "Embryology", q: 75,
+            subtopics: [{
+                name: "General & Organ Embryology", q: 75,
+                items: [
+                    {fa:"CV – heart morphogenesis, aortic arches, fetal circulation",p:"284‑287"},
+                    {fa:"Endocrine – thyroid development",p:"330"},
+                    {fa:"GI – foregut/midgut/hindgut, ventral wall defects, atresia",p:"364‑367"},
+                    {fa:"Hematology – fetal erythropoiesis, HbF",p:"410"},
+                    {fa:"Neuro – neural tube, crest, defects, Chiari, Dandy‑Walker",p:"500‑502"},
+                    {fa:"Renal – kidney development, Potter, horseshoe",p:"598‑599"},
+                    {fa:"Repro – early embryonic, teratogens, placenta, twinning, pharyngeal, genital",p:"632‑644"},
+                    {fa:"Respiratory – lung stages, choanal atresia",p:"680‑681"}
+                ]
+            }]
+        },
+        {
+            type: "Subject", name: "Genetics", q: 107,
+            subtopics: [{
+                name: "General Principles & Disease Lists", q: 107,
+                items: [
+                    {fa:"Genetic terms (penetrance, anticipation, LOH)",p:"54‑55"},
+                    {fa:"Population genetics (Hardy‑Weinberg)",p:"55‑56"},
+                    {fa:"Imprinting (Prader‑Willi, Angelman)",p:"56"},
+                    {fa:"Inheritance patterns",p:"57"},
+                    {fa:"AD/AR/X‑linked disease lists",p:"58‑59"},
+                    {fa:"Cystic fibrosis",p:"58"},
+                    {fa:"Muscular dystrophies, mitochondrial diseases",p:"59‑60"},
+                    {fa:"Fragile X, trinucleotide repeats",p:"60"},
+                    {fa:"Trisomies, Robertsonian",p:"61‑62"},
+                    {fa:"Cri‑du‑chat, Williams",p:"62‑63"},
+                    {fa:"Lab techniques – PCR, blotting, FISH, CRISPR",p:"50‑54"}
+                ]
+            }]
+        },
+        {
+            type: "Subject", name: "Biostatistics", q: 121,
+            subtopics: [{
+                name: "Epidemiology & Biostatistics", q: 121,
+                items: [
+                    {fa:"Observational studies",p:"256"},
+                    {fa:"Clinical trial phases",p:"257"},
+                    {fa:"Bradford Hill",p:"257"},
+                    {fa:"Risk (OR, RR, NNT)",p:"258‑259"},
+                    {fa:"Kaplan‑Meier, likelihood ratio",p:"259"},
+                    {fa:"Sensitivity/specificity, PPV, NPV, ROC",p:"260"},
+                    {fa:"Precision vs accuracy, incidence vs prevalence",p:"261"},
+                    {fa:"Bias, confounding",p:"262‑263"},
+                    {fa:"Statistical tests, hypothesis testing, CI",p:"264‑266"},
+                    {fa:"Meta‑analysis, correlation",p:"266‑267"}
+                ]
+            }]
+        },
+        {
+            type: "Subject", name: "Immunology", q: 132,
+            subtopics: [{
+                name: "Entire FA Immunology Chapter", q: 132,
+                items: [
+                    {fa:"Lymph node, spleen, thymus",p:"94‑96"},
+                    {fa:"Innate vs adaptive, immune privilege",p:"97"},
+                    {fa:"MHC I/II, HLA",p:"98"},
+                    {fa:"NK cells, B/T cell functions",p:"99"},
+                    {fa:"T cell differentiation",p:"100"},
+                    {fa:"T‑cell & B‑cell activation",p:"101"},
+                    {fa:"Antibody structure & isotypes",p:"102‑103"},
+                    {fa:"Complement",p:"104‑105"},
+                    {fa:"Cytokines, interferons, CD markers",p:"106‑108"},
+                    {fa:"Vaccination",p:"109"},
+                    {fa:"Hypersensitivity I‑IV",p:"110‑111"},
+                    {fa:"Autoantibodies",p:"113"},
+                    {fa:"Immunodeficiencies",p:"114‑116"},
+                    {fa:"Transplant rejection, immunosuppressants",p:"117‑119"},
+                    {fa:"Therapeutic antibodies",p:"120"}
+                ]
+            }]
+        },
+        {
+            type: "Subject", name: "Microbiology", q: 348,
+            subtopics: [{
+                name: "Entire FA Microbiology Chapter", q: 348,
+                items: [
+                    {fa:"Bacterial structures, stains, cultures",p:"122‑124"},
+                    {fa:"Anaerobes, virulence factors",p:"125‑127"},
+                    {fa:"Bacterial genetics, exotoxins/endotoxins",p:"128‑131"},
+                    {fa:"Gram‑positive bacteria",p:"132‑138"},
+                    {fa:"Gram‑negative bacteria",p:"139‑148"},
+                    {fa:"Mycology",p:"149‑151"},
+                    {fa:"Parasitology",p:"152‑158"},
+                    {fa:"Virology",p:"159‑175"},
+                    {fa:"Systems‑based microbiology",p:"175‑183"},
+                    {fa:"Antimicrobial therapy",p:"184‑200"}
+                ]
+            }]
+        },
+        {
+            type: "Subject", name: "Pathology", q: 818,
+            subtopics: [
+                { name: "General Pathology", q: 39, items: [
+                    {fa:"Cellular adaptations, apoptosis, necrosis",p:"202‑205"},
+                    {fa:"Ischemia, infarcts, free radical injury",p:"206"},
+                    {fa:"Calcification, amyloidosis",p:"207‑208"},
+                    {fa:"Acute & chronic inflammation",p:"209‑214"},
+                    {fa:"Neoplasia – nomenclature, hallmarks",p:"215‑216"},
+                    {fa:"Oncogenes, tumor suppressors",p:"220"},
+                    {fa:"Carcinogens, tumor markers",p:"221‑223"},
+                    {fa:"Paraneoplastic syndromes, aging",p:"224‑225"}
+                ]},
+                { name: "Organ System Pathology", q: 700, items: [
+                    {fa:"CV – congenital HD, atherosclerosis, MI, HF",p:"302‑320"},
+                    {fa:"Endocrine – thyroid, diabetes, Cushing, MEN",p:"342‑357"},
+                    {fa:"GI – esophageal, gastric, hepatic, pancreatic",p:"383‑405"},
+                    {fa:"Heme/Onc – anemias, leukemias, lymphomas, coagulation",p:"420‑440"},
+                    {fa:"MSK – bone tumors, arthritis, vasculitis",p:"462‑481"},
+                    {fa:"Neuro – stroke, seizures, neurodegenerative, tumors",p:"526‑548"},
+                    {fa:"Renal – glomerular, AKI, CKD, stones, RCC",p:"614‑626"},
+                    {fa:"Repro – cervical, ovarian, uterine, breast, testicular",p:"657‑674"},
+                    {fa:"Respiratory – COPD, asthma, ILD, pneumonia, lung cancer",p:"692‑706"},
+                    {fa:"Derm – skin disorders, infections, cancers",p:"484‑493"}
+                ]}
+            ]
+        },
+        {
+            type: "Subject", name: "Pathophysiology", q: 488,
+            subtopics: [{
+                name: "Integrated Pathophysiology", q: 488,
+                items: [{fa:"(Covered under Pathology & Organ Systems)",p:"various"}]
+            }]
+        },
+        {
+            type: "Subject", name: "Biochemistry", q: 158,
+            subtopics: [
+                { name: "Molecular & Cellular", q: 40, items: [
+                    {fa:"Chromatin, DNA methylation",p:"32"},{fa:"Nucleotides",p:"33‑35"},
+                    {fa:"DNA replication, repair",p:"36‑38"},{fa:"Gene expression, lac operon",p:"38‑39"},
+                    {fa:"RNA processing",p:"40‑42"},{fa:"Protein synthesis",p:"43"},
+                    {fa:"Cell cycle, trafficking, collagen",p:"44‑50"}
+                ]},
+                { name: "Metabolism & Nutrition", q: 80, items: [
+                    {fa:"Ethanol metabolism",p:"70"},{fa:"Glycolysis, TCA, oxphos",p:"73‑76"},
+                    {fa:"Gluconeogenesis, PPP (G6PD)",p:"76‑77"},{fa:"Fructose/galactose disorders",p:"78‑79"},
+                    {fa:"Amino acids, urea cycle, PKU, MSUD",p:"79‑83"},{fa:"Glycogen & lysosomal storage",p:"84‑86"},
+                    {fa:"Fatty acid metabolism, ketones",p:"87‑89"},{fa:"Lipid transport, dyslipidemias",p:"90‑92"},
+                    {fa:"Fat‑soluble vitamins (A, D, E, K)",p:"63‑69"},{fa:"Water‑soluble vitamins & zinc",p:"63‑69"}
+                ]}
+            ]
+        },
+
+        // ---- SYSTEMS (27) ----
+        {
+            type: "System", name: "Allergy & Immunology", q: 108,
+            subtopics: [
+                { name: "Anaphylaxis & allergic reactions", q: 19, items: [{fa:"Hypersensitivity type I",p:"110"},{fa:"Anti‑IgE (omalizumab)",p:"120"}] },
+                { name: "Autoimmune diseases", q: 13, items: [{fa:"SLE, scleroderma, RA, myasthenia",p:"113,476,481,472,480"}] },
+                { name: "Immune deficiencies", q: 23, items: [{fa:"B‑cell, T‑cell, combined, phagocyte",p:"114‑116"}] },
+                { name: "Principles of immunology", q: 25, items: [{fa:"MHC, NK, B/T cells, antibodies, complement",p:"97‑108"}] },
+                { name: "Transplant medicine", q: 7, items: [{fa:"Rejection, immunosuppressants",p:"117‑119"}] },
+                { name: "Miscellaneous", q: 21, items: [{fa:"Vaccination, immune privilege",p:"97,108‑109,119‑120"}] }
+            ]
+        },
+        {
+            type: "System", name: "Biochemistry (General Principles)", q: 65,
+            subtopics: [
+                { name: "Amino acids, proteins, enzymes", q: 20, items: [{fa:"Amino acids, urea cycle, PKU, MSUD",p:"79‑83"}] },
+                { name: "Bioenergetics & carbohydrate metabolism", q: 21, items: [{fa:"Glycolysis, TCA, oxphos, PPP",p:"73‑77"}] },
+                { name: "Cell & molecular biology", q: 17, items: [{fa:"Cell cycle, trafficking, collagen",p:"44‑50"}] },
+                { name: "Lipid metabolism", q: 3, items: [{fa:"Lipid transport, dyslipidemias",p:"90‑92"}] },
+                { name: "Miscellaneous", q: 4, items: [{fa:"Ketones, starvation, lysosomal storage",p:"86,88‑89"}] }
+            ]
+        },
+        {
+            type: "System", name: "Biostatistics & Epidemiology", q: 120,
+            subtopics: [
+                { name: "Epidemiology & population health", q: 31, items: [{fa:"Study designs, demographic transition, prevention",p:"256,259,275"}] },
+                { name: "Measures & distribution of data", q: 11, items: [{fa:"Mean/median/mode, SD, precision vs accuracy",p:"261,264"}] },
+                { name: "Probability & principles of testing", q: 23, items: [{fa:"Hypothesis testing, sensitivity/specificity, ROC",p:"260,264‑266"}] },
+                { name: "Study design & interpretation", q: 54, items: [{fa:"Clinical trials, OR/RR/NNT, bias, confounding",p:"257‑263"}] },
+                { name: "Miscellaneous", q: 1, items: [{fa:"(see pp. 256‑267)",p:"256‑267"}] }
+            ]
+        },
+        {
+            type: "System", name: "Cardiovascular System", q: 418,
+            subtopics: [
+                { name: "Normal structure & function", q: 56, items: [{fa:"Embryology, anatomy, physiology",p:"284‑301"}] },
+                { name: "Congenital heart disease", q: 32, items: [{fa:"Shunts, coarctation",p:"302‑304"}] },
+                { name: "Coronary heart disease", q: 47, items: [{fa:"Angina, MI, complications",p:"308‑315"}] },
+                { name: "Cardiac arrhythmias", q: 50, items: [{fa:"Afib, VT, blocks, WPW",p:"311‑313"}] },
+                { name: "Heart failure & shock", q: 46, items: [{fa:"Systolic/diastolic HF, shock",p:"316‑317"}] },
+                { name: "Hypertension", q: 24, items: [{fa:"HTN urgency, treatment",p:"304,321"}] },
+                { name: "Valvular heart diseases", q: 46, items: [{fa:"Murmurs, rheumatic, endocarditis",p:"296,318‑319"}] },
+                { name: "Myopericardial diseases", q: 52, items: [{fa:"Cardiomyopathies, pericarditis",p:"315,319‑320"}] },
+                { name: "Aortic & peripheral artery diseases", q: 37, items: [{fa:"Atherosclerosis, aneurysm, dissection",p:"305‑307"}] },
+                { name: "Cardiovascular drugs", q: 17, items: [{fa:"Antiarrhythmics, statins",p:"321‑328"}] },
+                { name: "Miscellaneous", q: 11, items: [{fa:"Cardiac tumors, syncope",p:"318,320"}] }
+            ]
+        },
+        {
+            type: "System", name: "Dermatology", q: 100,
+            subtopics: [
+                { name: "Normal structure & function", q: 6, items: [{fa:"Skin layers, terminology",p:"481‑483"}] },
+                { name: "Skin & soft tissue infections", q: 18, items: [{fa:"Bacterial, viral, fungal",p:"487‑488"}] },
+                { name: "Inflammatory dermatoses & bullous", q: 28, items: [{fa:"Acne, psoriasis, pemphigus, SJS",p:"484‑485,489‑490"}] },
+                { name: "Skin tumors & tumor‑like lesions", q: 32, items: [{fa:"BCC, SCC, melanoma, vascular",p:"486,493"}] },
+                { name: "Disorders of epidermal appendages", q: 11, items: [{fa:"Acne, pseudofolliculitis",p:"484‑485"}] },
+                { name: "Miscellaneous", q: 5, items: [{fa:"Burns, ulcers, pigmented disorders",p:"484,490,492"}] }
+            ]
+        },
+        {
+            type: "System", name: "Ear, Nose & Throat (ENT)", q: 40,
+            subtopics: [
+                { name: "ENT", q: 40, items: [
+                    {fa:"Auditory anatomy, otitis, hearing loss, vertigo",p:"549‑550"},
+                    {fa:"Rhinosinusitis, epistaxis, head/neck cancer",p:"692"},
+                    {fa:"Pharyngeal apparatus, tongue development",p:"503,639‑640"}
+                ]}
+            ]
+        },
+        {
+            type: "System", name: "Endocrine, Diabetes & Metabolism", q: 199,
+            subtopics: [
+                { name: "Normal structure & function", q: 3, items: [{fa:"Pituitary, adrenal, pancreas anatomy; signaling",p:"331,341"}] },
+                { name: "Thyroid disorders", q: 34, items: [{fa:"Thyroid development, hypo/hyperthyroidism, cancer, thionamides",p:"330,335,344‑347,360"}] },
+                { name: "Adrenal disorders", q: 11, items: [{fa:"CAH, Cushing, adrenal insufficiency, hyperaldosteronism",p:"339‑340,352‑354"}] },
+                { name: "Diabetes mellitus", q: 49, items: [{fa:"Type 1/2, DKA, HHS, complications, insulin, metformin, GLP‑1, SGLT2",p:"337‑338,350‑352,358‑359"}] },
+                { name: "Obesity & dyslipidemia", q: 13, items: [{fa:"Leptin/ghrelin, lipid transport, statins, orlistat",p:"90‑92,324‑325,340,407"}] },
+                { name: "Reproductive endocrinology", q: 21, items: [{fa:"Prolactin, androgens, PCOS, menopause, GnRH, SERMs",p:"334,655‑656,665,676‑677"}] },
+                { name: "Hypothalamus & pituitary", q: 13, items: [{fa:"GH, ADH, SIADH, DI, hypopituitarism, acromegaly",p:"332‑333,342‑343,360"}] },
+                { name: "Endocrine tumors", q: 26, items: [{fa:"Neuroblastoma, pheochromocytoma, MEN, pancreatic NETs",p:"354‑357"}] },
+                { name: "Congenital anomalies", q: 19, items: [{fa:"Thyroid development, CAH",p:"330,339"}] },
+                { name: "Miscellaneous", q: 10, items: [{fa:"PTH, calcium, hyper/hypoparathyroidism, cinacalcet",p:"336‑337,348‑349,360‑361"}] }
+            ]
+        },
+        {
+            type: "System", name: "Female Reproductive System & Breast", q: 79,
+            subtopics: [
+                { name: "Normal structure & function", q: 11, items: [{fa:"Anatomy, menstrual cycle, pregnancy physiology",p:"645‑646,650‑655"}] },
+                { name: "Genital tract tumors", q: 26, items: [{fa:"Vulvar, vaginal, cervical, ovarian, uterine, breast tumors",p:"663‑670"}] },
+                { name: "Genitourinary tract infections", q: 13, items: [{fa:"STIs, PID, vaginosis",p:"179‑180,182"}] },
+                { name: "Breast disorders", q: 7, items: [{fa:"Fibrocystic, DCIS, invasive, Paget",p:"669‑670"}] },
+                { name: "Congenital anomalies", q: 10, items: [{fa:"Müllerian anomalies, Turner, androgen insensitivity",p:"642,657‑658"}] },
+                { name: "Menstrual disorders & contraception", q: 4, items: [{fa:"PALM‑COEIN, combined/IUD contraception",p:"653,677"}] },
+                { name: "Miscellaneous", q: 8, items: [{fa:"Menopause, PCOS, endometriosis, teratogens",p:"634‑635,655,665,668"}] }
+            ]
+        },
+        {
+            type: "System", name: "Gastrointestinal & Nutrition", q: 304,
+            subtopics: [
+                { name: "Normal structure & function", q: 21, items: [{fa:"Embryology, anatomy, physiology",p:"364‑382"}] },
+                { name: "Gastroesophageal disorders", q: 45, items: [{fa:"Achalasia, GERD, Barrett, PUD, PPIs",p:"383‑387,405‑406"}] },
+                { name: "Intestinal & colorectal", q: 66, items: [{fa:"Malabsorption, IBD, polyps, Lynch, CRC",p:"388‑395"}] },
+                { name: "Hepatic disorders", q: 59, items: [{fa:"Cirrhosis, alcoholic liver, NAFLD, jaundice, Wilson, hemochromatosis",p:"396‑402"}] },
+                { name: "Biliary tract", q: 17, items: [{fa:"Gallstones, cholangiocarcinoma, PSC, PBC",p:"402‑404"}] },
+                { name: "Pancreatic disorders", q: 17, items: [{fa:"Pancreatitis, adenocarcinoma, annular pancreas",p:"367,404‑405"}] },
+                { name: "Tumors of the GI tract", q: 26, items: [{fa:"Gastric, colorectal, liver, pancreatic cancer",p:"386,395,399,405"}] },
+                { name: "Disorders of nutrition", q: 18, items: [{fa:"Vitamins A/D/E/K, B1‑B12, C, zinc, PEM, ethanol",p:"63‑70"}] },
+                { name: "Congenital anomalies", q: 21, items: [{fa:"Gastroschisis, omphalocele, atresia, biliary atresia",p:"365‑366,401"}] },
+                { name: "Miscellaneous", q: 14, items: [{fa:"Hernias, antiemetics, laxatives",p:"376‑377,407‑408"}] }
+            ]
+        },
+        {
+            type: "System", name: "Genetics (General Principles)", q: 62,
+            subtopics: [
+                { name: "Clinical genetics", q: 21, items: [{fa:"Terms, Hardy‑Weinberg, imprinting, inheritance, disease lists",p:"54‑63"}] },
+                { name: "DNA structure & repair", q: 18, items: [{fa:"Chromatin, nucleotides, replication, repair",p:"32‑37"}] },
+                { name: "Gene expression", q: 7, items: [{fa:"Genetic code, lac operon, promoters/enhancers",p:"35,38‑39"}] },
+                { name: "RNA structure & processing", q: 13, items: [{fa:"RNA pol, capping, splicing, tRNA",p:"40‑42"}] },
+                { name: "Protein synthesis", q: 1, items: [{fa:"Initiation, elongation, termination",p:"43"}] },
+                { name: "Miscellaneous", q: 2, items: [{fa:"PCR, blotting, FISH, CRISPR",p:"50‑54"}] }
+            ]
+        },
+        {
+            type: "System", name: "Hematology & Oncology", q: 231,
+            subtopics: [
+                { name: "Normal hematologic structure & function", q: 10, items: [{fa:"Hematopoiesis, CBC, hemostasis",p:"412‑419"}] },
+                { name: "Red blood cell disorders", q: 85, items: [{fa:"Anemia classification, microcytic/macrocytic/normocytic, hemolytic, porphyrias",p:"420‑430"}] },
+                { name: "White blood cell disorders", q: 47, items: [{fa:"Leukemias, lymphomas, plasma cell, MDS, MPN",p:"429,434‑439"}] },
+                { name: "Platelet disorders", q: 15, items: [{fa:"ITP, TTP/HUS, Bernard‑Soulier, Glanzmann",p:"432"}] },
+                { name: "Hemostasis & thrombosis", q: 37, items: [{fa:"Coagulation cascade, hemophilia, vWD, DIC, thrombophilia, anticoagulants",p:"419,431‑433,440‑442"}] },
+                { name: "Transfusion medicine", q: 4, items: [{fa:"Blood products, transfusion reactions",p:"434"}] },
+                { name: "Principles of oncology", q: 24, items: [{fa:"Neoplasia, hallmarks, oncogenes, chemo, targeted therapy, paraneoplastic",p:"215‑224,443‑448"}] },
+                { name: "Plasma cell disorders", q: 2, items: [{fa:"Multiple myeloma, Waldenström, MGUS",p:"436"}] },
+                { name: "Miscellaneous", q: 7, items: [{fa:"Langerhans histiocytosis, tumor lysis, iron poisoning",p:"431,439‑440"}] }
+            ]
+        },
+        {
+            type: "System", name: "Infectious Diseases", q: 272,
+            subtopics: [
+                { name: "Bacterial infections", q: 112, items: [{fa:"Gram‑positive & gram‑negative bacteria",p:"132‑148"}] },
+                { name: "Viral infections", q: 44, items: [{fa:"DNA & RNA viruses, hepatitis, HIV, prions",p:"161‑175"}] },
+                { name: "Fungal infections", q: 12, items: [{fa:"Systemic & opportunistic fungi, Pneumocystis",p:"149‑151"}] },
+                { name: "Parasitic & helminthic", q: 26, items: [{fa:"Protozoa, nematodes, cestodes, trematodes, ectoparasites",p:"152‑158"}] },
+                { name: "HIV & STIs", q: 42, items: [{fa:"HIV life cycle, AIDS, STI organisms",p:"173‑174,180"}] },
+                { name: "Antimicrobial drugs", q: 23, items: [{fa:"Penicillins, cephalosporins, antivirals, antifungals",p:"184‑200"}] },
+                { name: "Infection control", q: 6, items: [{fa:"Disinfection, healthcare‑associated, vaccination",p:"182‑183,200"}] },
+                { name: "Miscellaneous", q: 7, items: [{fa:"Normal flora, foodborne, pneumonia/meningitis by age, TORCH",p:"175‑181"}] }
+            ]
+        },
+        {
+            type: "System", name: "Male Reproductive System", q: 52,
+            subtopics: [
+                { name: "Male Reproductive", q: 52, items: [
+                    {fa:"Embryology – genital, penile anomalies, testis descent",p:"641‑644"},
+                    {fa:"Anatomy – sperm pathway, innervation, seminiferous",p:"646‑648"},
+                    {fa:"Physiology – spermatogenesis, androgens",p:"649,655"},
+                    {fa:"Pathology – Klinefelter, DSD, penile, testicular tumors, BPH, prostate cancer",p:"657‑658,671‑674"},
+                    {fa:"Pharmacology – tamsulosin, antiandrogens",p:"678"}
+                ]}
+            ]
+        },
+        {
+            type: "System", name: "Microbiology (General Principles)", q: 30,
+            subtopics: [
+                { name: "Bacteriology", q: 15, items: [{fa:"Structures, stains, cultures, virulence, genetics, toxins",p:"122‑131"}] },
+                { name: "Virology", q: 10, items: [{fa:"Viral structure, genomes, receptors",p:"159‑160,163"}] },
+                { name: "Mycology", q: 2, items: [{fa:"(see clinical mycology)",p:"149‑151"}] },
+                { name: "Parasitology", q: 1, items: [{fa:"(see clinical parasitology)",p:"152‑158"}] },
+                { name: "Miscellaneous", q: 2, items: [{fa:"(see basic microbiology)",p:"122‑131"}] }
+            ]
+        },
+        {
+            type: "System", name: "Miscellaneous (Multisystem)", q: 24,
+            subtopics: [
+                { name: "Multisystem", q: 24, items: [
+                    {fa:"Amyloidosis",p:"208"},{fa:"Sarcoidosis",p:"697"},
+                    {fa:"SLE, scleroderma, vasculitides",p:"476,478‑479,481"},
+                    {fa:"Paraneoplastic syndromes",p:"224"},{fa:"Multisystem drug reactions",p:"247‑250"}
+                ]}
+            ]
+        },
+        {
+            type: "System", name: "Nervous System", q: 399,
+            subtopics: [
+                { name: "Normal structure & function", q: 48, items: [{fa:"Neuroanatomy, physiology",p:"500‑525"}] },
+                { name: "Congenital & developmental anomalies", q: 36, items: [{fa:"Neural tube defects, Chiari, neurocutaneous",p:"501‑502,541"}] },
+                { name: "Cerebrovascular disease", q: 62, items: [{fa:"Stroke, TIA, hemorrhage, aneurysms",p:"527‑532"}] },
+                { name: "CNS infections", q: 30, items: [{fa:"Meningitis, encephalitis, abscess",p:"175,177"}] },
+                { name: "Demyelinating diseases", q: 9, items: [{fa:"MS, Guillain‑Barré, PML",p:"539‑540"}] },
+                { name: "Neurodegenerative & dementias", q: 35, items: [{fa:"Parkinson, Huntington, Alzheimer, FTD, Lewy body",p:"536‑537"}] },
+                { name: "Seizures & epilepsy", q: 17, items: [{fa:"Seizure types, status, anticonvulsants",p:"533,561‑562"}] },
+                { name: "Headache", q: 12, items: [{fa:"Migraine, cluster, tension, triptans",p:"534,564"}] },
+                { name: "Sleep disorders", q: 8, items: [{fa:"Sleep stages, narcolepsy, insomnia",p:"508,564,587"}] },
+                { name: "Peripheral nerves & muscles", q: 68, items: [{fa:"Neuropathies, myasthenia, muscular dystrophies",p:"480,506,540,546"}] },
+                { name: "Spinal cord disorders", q: 14, items: [{fa:"Brown‑Séquard, ASA, tabes dorsalis",p:"546‑547"}] },
+                { name: "Traumatic brain injury", q: 8, items: [{fa:"Epidural/subdural, diffuse axonal, posturing",p:"526,530‑531"}] },
+                { name: "Hydrocephalus", q: 5, items: [{fa:"Communicating, NPH, noncommunicating",p:"538"}] },
+                { name: "Tumors of nervous system", q: 17, items: [{fa:"Glioblastoma, meningioma, schwannoma, pediatric tumors",p:"542‑544"}] },
+                { name: "Anesthesia", q: 12, items: [{fa:"Local/general anesthetics, NMBs, malignant hyperthermia",p:"567‑568"}] },
+                { name: "Miscellaneous", q: 18, items: [{fa:"Aphasias, movement disorders, opioids",p:"531,535,569‑570"}] }
+            ]
+        },
+        {
+            type: "System", name: "Ophthalmology", q: 31,
+            subtopics: [
+                { name: "Normal structure & function", q: 3, items: [{fa:"Eye anatomy, refractive errors, aqueous humor, pupillary control",p:"551‑552,556"}] },
+                { name: "Disorders of the eye", q: 28, items: [{fa:"Cataract, glaucoma, retinal disorders, CN palsies, visual field defects, glaucoma Rx",p:"552‑560,570"}] }
+            ]
+        },
+        {
+            type: "System", name: "Pathology (General Principles)", q: 39,
+            subtopics: [
+                { name: "Cellular pathology", q: 6, items: [{fa:"Adaptations, apoptosis, necrosis, calcification, amyloidosis",p:"202‑208"}] },
+                { name: "Inflammation & repair", q: 2, items: [{fa:"Acute/chronic inflammation, wound healing",p:"209‑214"}] },
+                { name: "Neoplasia", q: 31, items: [{fa:"Progression, nomenclature, hallmarks, oncogenes, carcinogens, markers, paraneoplastic, aging",p:"215‑225"}] }
+            ]
+        },
+        {
+            type: "System", name: "Pharmacology (General Principles)", q: 45,
+            subtopics: [
+                { name: "Pharmacokinetics", q: 14, items: [{fa:"Bioavailability, Vd, clearance, half‑life, metabolism, elimination",p:"229‑231"}] },
+                { name: "Drug receptors & pharmacodynamics", q: 5, items: [{fa:"Agonists/antagonists, efficacy/potency, therapeutic index",p:"232‑234"}] },
+                { name: "Drug metabolism & toxicity", q: 18, items: [{fa:"CYP450, toxicity treatments, drug reactions, sulfa allergy",p:"228,246‑251"}] },
+                { name: "Miscellaneous", q: 8, items: [{fa:"Autonomic pharmacology, drug suffixes, biologics",p:"235‑245,252‑254"}] }
+            ]
+        },
+        {
+            type: "System", name: "Poisoning & Environmental Exposure", q: 32,
+            subtopics: [
+                { name: "Toxicology", q: 25, items: [{fa:"Toxin treatments, CO/cyanide, methemoglobinemia, lead, iron, toxidromes",p:"247,430‑431,589‑591,690‑691"}] },
+                { name: "Environmental exposure", q: 7, items: [{fa:"Heat stroke, burns, high altitude",p:"492,532,690"}] }
+            ]
+        },
+        {
+            type: "System", name: "Pregnancy, Childbirth & Puerperium", q: 59,
+            subtopics: [
+                { name: "Normal pregnancy", q: 15, items: [{fa:"Embryonic development, placenta, twinning, physiology, hCG, lactation",p:"632‑638,653‑655"}] },
+                { name: "Disorders of pregnancy", q: 44, items: [{fa:"Teratogens, FAS, placental disorders, ectopic, mole, choriocarcinoma, preeclampsia, TORCH, peripartum mood",p:"581,634‑635,659‑662,181"}] }
+            ]
+        },
+        {
+            type: "System", name: "Psychiatric/Behavioral & Substance Use", q: 179,
+            subtopics: [
+                { name: "Normal behavior & development", q: 18, items: [{fa:"Conditioning, ego defenses, milestones",p:"572‑574"}] },
+                { name: "Neurodevelopmental disorders", q: 17, items: [{fa:"ADHD, autism, conduct, intellectual disability, Tourette",p:"576"}] },
+                { name: "Anxiety & trauma‑related", q: 24, items: [{fa:"Panic, phobias, GAD, OCD, PTSD",p:"581‑583"}] },
+                { name: "Mood disorders", q: 33, items: [{fa:"Bipolar, MDD, dysthymia, peripartum, suicide, ECT",p:"578‑581"}] },
+                { name: "Psychotic disorders", q: 26, items: [{fa:"Schizophrenia, antipsychotics",p:"578,593"}] },
+                { name: "Substance use disorders", q: 26, items: [{fa:"Alcohol, opioids, stimulants, smoking cessation",p:"587,590‑592,596"}] },
+                { name: "Eating disorders", q: 8, items: [{fa:"Anorexia, bulimia, binge‑eating, pica",p:"586"}] },
+                { name: "Personality disorders", q: 7, items: [{fa:"Clusters A, B, C",p:"584"}] },
+                { name: "Somatoform disorders", q: 2, items: [{fa:"Conversion, illness anxiety, factitious, malingering",p:"585"}] },
+                { name: "Miscellaneous", q: 18, items: [{fa:"Delirium, amnesias, emergencies, antidepressants, lithium",p:"577,588‑589,594‑595"}] }
+            ]
+        },
+        {
+            type: "System", name: "Pulmonary & Critical Care", q: 264,
+            subtopics: [
+                { name: "Normal structure & function", q: 25, items: [{fa:"Lung embryology, anatomy, volumes, V/Q, A‑a gradient, Hb",p:"680‑691"}] },
+                { name: "Congenital anomalies", q: 9, items: [{fa:"Choanal atresia, hypoplasia, bronchogenic cysts",p:"681"}] },
+                { name: "Pulmonary infections", q: 61, items: [{fa:"Pneumonia by age/risk, TB, COVID‑19, abscess",p:"138‑139,170,176,703‑704"}] },
+                { name: "Obstructive lung disease", q: 48, items: [{fa:"COPD, asthma, bronchiectasis, asthma drugs",p:"694‑695,708"}] },
+                { name: "Interstitial lung disease", q: 26, items: [{fa:"IPF, hypersensitivity pneumonitis, sarcoidosis, pneumoconioses",p:"696‑698"}] },
+                { name: "Pulmonary vascular disease", q: 23, items: [{fa:"PE, pulmonary HTN, pulmonary HTN drugs",p:"692‑693,700,707"}] },
+                { name: "Critical care medicine", q: 40, items: [{fa:"ARDS, shock, ventilation, acid‑base",p:"317,612‑613,684‑687,699"}] },
+                { name: "Lung cancer", q: 10, items: [{fa:"SCLC, NSCLC, Pancoast, SVC syndrome",p:"705‑706"}] },
+                { name: "Sleep disorders", q: 1, items: [{fa:"Sleep apnea, obesity hypoventilation",p:"699"}] },
+                { name: "Miscellaneous", q: 21, items: [{fa:"Pleural effusions, pneumothorax, atelectasis, mediastinal masses, CO poisoning",p:"690‑691,693,697,701‑702"}] }
+            ]
+        },
+        {
+            type: "System", name: "Renal, Urinary Systems & Electrolytes", q: 226,
+            subtopics: [
+                { name: "Normal structure & function", q: 24, items: [{fa:"Embryology, anatomy, GFR, RAAS, acid‑base",p:"598‑613"}] },
+                { name: "Congenital anomalies", q: 21, items: [{fa:"Horseshoe, agenesis, PUV, VUR",p:"599"}] },
+                { name: "Glomerular diseases", q: 39, items: [{fa:"Nephritic (IgA, RPGN), nephrotic (MCD, FSGS, MN, diabetic)",p:"615‑618"}] },
+                { name: "Acute kidney injury", q: 22, items: [{fa:"Prerenal/intrinsic/postrenal, ATN, AIN",p:"622‑623"}] },
+                { name: "Chronic kidney disease", q: 15, items: [{fa:"Consequences of renal failure, osteodystrophy",p:"623‑624"}] },
+                { name: "Cystic kidney diseases", q: 3, items: [{fa:"ADPKD, ARPKD",p:"624"}] },
+                { name: "Nephrolithiasis & obstruction", q: 16, items: [{fa:"Stones, hydronephrosis",p:"619‑620"}] },
+                { name: "Fluid, electrolytes, acid‑base", q: 38, items: [{fa:"Na/K/Ca/Mg/PO4, Winters, anion gap, RTA",p:"611‑613"}] },
+                { name: "Bone metabolism", q: 8, items: [{fa:"Renal osteodystrophy, PTH, vitamin D",p:"336‑337,609,624"}] },
+                { name: "Diabetes insipidus", q: 8, items: [{fa:"Central vs nephrogenic DI",p:"342"}] },
+                { name: "Neoplasms", q: 12, items: [{fa:"RCC, oncocytoma, Wilms, bladder cancer",p:"625‑626"}] },
+                { name: "Urinary incontinence", q: 5, items: [{fa:"Incontinence types",p:"620"}] },
+                { name: "Miscellaneous", q: 15, items: [{fa:"UTIs, renovascular disease, diuretics",p:"621,625,627‑630"}] }
+            ]
+        },
+        {
+            type: "System", name: "Rheumatology/Orthopedics & Sports", q: 168,
+            subtopics: [
+                { name: "Normal structure & function", q: 31, items: [{fa:"Nerves, brachial plexus, muscle contraction, bone formation",p:"450‑462"}] },
+                { name: "Congenital & developmental anomalies", q: 9, items: [{fa:"Achondroplasia, DDH, SCFE, pediatric fractures",p:"466‑467"}] },
+                { name: "Arthritis & spondyloarthropathies", q: 38, items: [{fa:"OA, RA, gout, CPPD, ankylosing spondylitis, psoriatic",p:"472‑475"}] },
+                { name: "Autoimmune & vasculitides", q: 25, items: [{fa:"SLE, scleroderma, myositis, vasculitides, Raynaud",p:"476‑481"}] },
+                { name: "Bone/joint injuries & infections", q: 35, items: [{fa:"Fractures, knee injuries, compartment syndrome, septic arthritis, osteomyelitis",p:"177,462‑467,474"}] },
+                { name: "Metabolic bone disorders", q: 14, items: [{fa:"Osteoporosis, osteomalacia, Paget",p:"348‑349,467‑468"}] },
+                { name: "Bone tumors", q: 6, items: [{fa:"Osteosarcoma, chondrosarcoma, Ewing, benign",p:"470‑471"}] },
+                { name: "Spinal disorders & back pain", q: 4, items: [{fa:"Radiculopathy, disk herniation",p:"458"}] },
+                { name: "Miscellaneous", q: 6, items: [{fa:"Fibromyalgia, NSAIDs, TNF‑α inhibitors, bisphosphonates, gout drugs",p:"477,494‑497"}] }
+            ]
+        },
+        {
+            type: "System", name: "Social Sciences (Ethics/Legal/Professional)", q: 108,
+            subtopics: [
+                { name: "Medical ethics & jurisprudence", q: 20, items: [{fa:"Core principles, capacity, consent, advance directives, confidentiality",p:"267‑269"}] },
+                { name: "Communication & interpersonal skills", q: 62, items: [{fa:"SPIKES, motivational interviewing, trauma‑informed care, challenging scenarios, interpreters",p:"270‑274"}] },
+                { name: "Patient safety", q: 9, items: [{fa:"Safety culture, quality measures, errors, root cause analysis",p:"277‑278"}] },
+                { name: "Healthcare policy & economics", q: 9, items: [{fa:"Prevention levels, insurance, Medicare/Medicaid, palliative care",p:"275‑276"}] },
+                { name: "System‑based practice", q: 5, items: [{fa:"(see Patient Safety)",p:"277‑278"}] },
+                { name: "Miscellaneous", q: 3, items: [{fa:"(see pp. 267‑278)",p:"267‑278"}] }
+            ]
+        }
+    ];
+
+    // ==================== PROGRESS & TIMELINE ====================
+    const TOTAL_MONTHS = 8;
+    const TOTAL_DAYS = TOTAL_MONTHS * 30;
+    const STORAGE_KEY = 'uw_fa_full_progress';
+
+    let allSubtopics = [];
+    let totalQ = 0;
+    data.forEach((topic, topicIdx) => {
+        topic.subtopics.forEach((sub, subIdx) => {
+            const id = `${topicIdx}-${subIdx}`;
+            allSubtopics.push({ ...sub, id, topicIdx, subIdx, topicName: topic.name });
+            totalQ += sub.q;
+        });
+    });
+    allSubtopics.forEach(sub => {
+        sub.days = Math.max(1, Math.round((sub.q / totalQ) * TOTAL_DAYS));
+    });
+
+    function loadProgress() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+        catch(e) { return {}; }
+    }
+    function saveProgress(map) { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); }
+
+    function renderAll() {
+        const container = document.getElementById('content');
+        const statsEl = document.getElementById('stats');
+        const completedMap = loadProgress();
+        let html = '', currentType = '';
+        const typeOrder = { Subject: 1, System: 2 };
+        const sorted = [...data].sort((a,b) => {
+            if(a.type !== b.type) return typeOrder[a.type] - typeOrder[b.type];
+            return a.name.localeCompare(b.name);
+        });
+        let totalSys = 0, totalSubCount = allSubtopics.length;
+        sorted.forEach((topic, topicIdx) => {
+            if(topic.type !== currentType) {
+                currentType = topic.type;
+                html += `<div class="section-title">${currentType==='Subject'?'📘 UW Subjects':'🏥 UW Systems'}</div>`;
+            }
+            totalSys++;
+            let subtopicHtml = '';
+            topic.subtopics.forEach((sub, subIdx) => {
+                const subId = `${topicIdx}-${subIdx}`;
+                const subData = allSubtopics.find(s => s.id === subId);
+                const isCompleted = completedMap[subId] || false;
+                const itemsHtml = sub.items.map(i => `<li>${i.fa} <span class="fa-page">p.${i.p}</span></li>`).join('');
+                subtopicHtml += `
+                <div class="subtopic-group ${isCompleted?'completed':''}" data-subtopic-id="${subId}">
+                    <input type="checkbox" class="subtopic-checkbox" ${isCompleted?'checked':''} data-id="${subId}">
+                    <div class="subtopic-content">
+                        <div class="subtopic-title">
+                            ${sub.name} <span class="sub-q">(${sub.q} Q)</span>
+                            <span class="timeframe">⏱️ ${subData?subData.days:'?'} days</span>
+                        </div>
+                        <ul class="fa-list">${itemsHtml}</ul>
+                    </div>
+                </div>`;
+            });
+            html += `
+            <div class="card" data-name="${topic.name.toLowerCase()}" data-type="${topic.type.toLowerCase()}">
+                <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+                    <span class="name">${topic.name}</span>
+                    <span class="q-count">${topic.q} Q</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="card-body">${subtopicHtml}</div>
+            </div>`;
+        });
+        container.innerHTML = html;
+        statsEl.innerHTML = `<span>📊 ${totalSys} topics</span><span>📋 ${totalSubCount} subtopics</span><span>❓ ${totalQ} total questions</span><span>📅 ~${TOTAL_DAYS} days plan</span>`;
+        document.querySelectorAll('.subtopic-checkbox').forEach(cb => cb.addEventListener('change', handleCheck));
+        updateProgressBar();
+    }
+
+    function handleCheck(e) {
+        const cb = e.target, subId = cb.dataset.id;
+        const group = cb.closest('.subtopic-group');
+        const completedMap = loadProgress();
+        if(cb.checked) { completedMap[subId] = true; group.classList.add('completed'); }
+        else { delete completedMap[subId]; group.classList.remove('completed'); }
+        saveProgress(completedMap);
+        updateProgressBar();
+    }
+
+    function updateProgressBar() {
+        const completedMap = loadProgress();
+        const completedCount = Object.keys(completedMap).length;
+        const totalCount = allSubtopics.length;
+        const pct = totalCount ? Math.round((completedCount/totalCount)*100) : 0;
+        document.getElementById('progressFill').style.width = pct+'%';
+        document.getElementById('progressStats').textContent = `${completedCount} / ${totalCount} subtopics (${pct}%)`;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        renderAll();
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            if(confirm('Reset all progress?')) { localStorage.removeItem(STORAGE_KEY); renderAll(); }
+        });
+        document.getElementById('searchInput').addEventListener('input', function() {
+            const q = this.value.toLowerCase().trim();
+            document.querySelectorAll('.card').forEach(card => {
+                const name = card.dataset.name || '';
+                const body = card.querySelector('.card-body')?.innerText.toLowerCase() || '';
+                const match = !q || name.includes(q) || body.includes(q);
+                card.style.display = match ? '' : 'none';
+                if(match && q) card.classList.add('open');
+            });
+        });
+    });
+})();
+</script>
+</body>
+</html>
